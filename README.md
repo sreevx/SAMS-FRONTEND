@@ -1,16 +1,66 @@
-# React + Vite
+# SAMS Frontend (Dashboard)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web dashboards for **SAMS (Smart Attendance Management System)** — the role-based control panel that professors, HODs and admins use to run attendance sessions and watch results live.
 
-Currently, two official plugins are available:
+Built with React + Vite. It talks to the [`SAMS-BACKEND`](https://github.com/sreevx/SAMS-BACKEND) API (Express + MongoDB).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What's inside
 
-## React Compiler
+- **Login** — JWT-based; the token is attached to every request and the app auto-logs-out on a 401.
+- **Role-aware dashboards** — the layout and actions change by role:
+  - **Professor** — start and manage live sessions for their classes, see today's attendance.
+  - **HOD** — oversight across classes and professors, analytics views.
+  - **Admin** — manage users, classes, classroom devices and everything else.
+- **Dashboard actions** — session controls and quick actions in `DashboardActions`.
+- **Charts** — attendance statistics rendered with Recharts.
+- **Protected routing** — unauthenticated users are redirected to the login page.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Tech stack
 
-## Expanding the ESLint configuration
+| Layer     | Technology                         |
+| --------- | ---------------------------------- |
+| Framework | React 19 + Vite 7                  |
+| Routing   | React Router 7                     |
+| HTTP      | Axios (JWT interceptor)            |
+| Charts    | Recharts                           |
+| Styling   | CSS (App.css / index.css)          |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project structure
+
+```
+SAMS-FRONTEND/
+├── src/
+│   ├── pages/            # Login, ProfessorDashboard, HodDashboard, AdminDashboard
+│   ├── components/       # Sidebar, ProtectedRoute, DashboardActions, UI helpers
+│   ├── context/          # AuthContext
+│   └── api/axios.js      # API client + JWT / 401 handling
+├── index.html
+└── vite.config.js
+```
+
+## Getting started
+
+```bash
+git clone https://github.com/sreevx/SAMS-FRONTEND.git
+cd SAMS-FRONTEND
+npm install
+```
+
+Point the app at the backend (defaults to `http://localhost:5000/api`):
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Run it:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173` and log in with a user created through the backend (see the backend's `scripts/createAdmin.js` for the first admin).
+
+## Notes
+
+- The dashboard is the professor/HOD/admin side of SAMS. Students mark attendance from a mobile client, so they don't use this app.
+- This is a student/hackathon project — the focus is a working end-to-end flow, not production hardening.
